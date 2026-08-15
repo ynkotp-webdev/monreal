@@ -15,13 +15,13 @@ const other = SERVICES.filter((x) => x.slug !== s.slug);
 
 <Base title={`${s.title} — ціни та запис | Mon Real Beauté`} description={`${s.result} ${s.from}, ${s.time}. Студія краси Mon Real Beauté, Львів: Чорновола, 67-Б і Шевченка, 21.`}>
 
-  <article class="mx-auto max-w-6xl px-4 pt-8">
-    <nav aria-label="Хлібні крихти" class="text-sm">
-      <a href={u('/')} class="underline">Головна</a> → <a href={u('/poslugy/')} class="underline">Послуги</a> → <span>{s.nav}</span>
+  <article class="mx-auto max-w-7xl px-5 pt-12 lg:px-10">
+    <nav aria-label="Хлібні крихти" class="eyebrow text-muted">
+      <a href={u('/')} class="hover:text-cta">Головна</a> → <a href={u('/poslugy/')} class="hover:text-cta">Послуги</a> → <span>{s.nav}</span>
     </nav>
 
     {/* 1. Результат */}
-    <h1 class="mt-4 text-[length:var(--text-h1)]">{s.title}</h1>
+    <h1 class="mt-5 text-[length:var(--text-h1)]">{s.title}</h1>
     <p class="mt-4 max-w-[var(--measure)] text-[length:var(--text-h3)]">{s.result}</p>
     <p class="mt-4 font-semibold">{s.from} · {s.time}</p>
     <p class="text-sm text-text/70">{s.fromNote}</p>
@@ -66,12 +66,12 @@ const other = SERVICES.filter((x) => x.slug !== s.slug);
           alt={`Приклад роботи: ${s.nav.toLowerCase()} у студії Mon Real Beauté`}
           class="mt-4 w-full max-w-sm rounded-md object-cover" />
         <div class="mt-4 flex flex-wrap gap-3">
-          <a href={SOCIAL.instagram} rel="noopener" class="inline-flex items-center rounded-md border border-text/20 px-6 py-3 text-sm font-semibold">Більше робіт в Instagram</a>
-          <a href={SOCIAL.google} rel="noopener" class="inline-flex items-center rounded-md border border-text/20 px-6 py-3 text-sm font-semibold">Відгуки в Google Maps</a>
+          <a href={SOCIAL.instagram} rel="noopener" class="inline-flex items-center rounded-md border border-text/25 px-6 py-3 text-sm font-semibold">Більше робіт в Instagram</a>
+          <a href={SOCIAL.google} rel="noopener" class="inline-flex items-center rounded-md border border-text/25 px-6 py-3 text-sm font-semibold">Відгуки в Google Maps</a>
         </div>
       </div>
 
-      <aside class="rounded-md bg-surface p-6 lg:sticky lg:top-6">
+      <aside class="rounded-md bg-surface p-8 lg:sticky lg:top-6">
         <p class="font-head text-[length:var(--text-h3)] font-bold">Записатися на {s.nav.toLowerCase()}</p>
         <p class="mt-2 text-sm">{s.from} · {s.time}</p>
         <div class="mt-4"><BookBtn place={`aside-${s.slug}`} /></div>

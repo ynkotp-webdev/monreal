@@ -1,0 +1,30 @@
+---
+import { u } from '../consts';
+import type { Service } from '../data/services';
+interface Props { s: Service; n: number }
+const { s, n } = Astro.props;
+// Меню услуг строкой, а не карточкой в сетке: в салоне прайс читают списком.
+// Класс service-card оставлен — по нему меряет STRUCT-009.
+---
+
+<li class="service-card border-t border-accent/60">
+  <div class="flex flex-col gap-4 py-7 sm:flex-row sm:items-baseline sm:gap-8">
+    <span class="eyebrow hidden w-8 shrink-0 text-muted sm:block">{String(n).padStart(2, '0')}</span>
+
+    <div class="flex-1">
+      <h3 class="text-[length:var(--text-h3)]">
+        <a href={u(`/poslugy/${s.slug}/`)} class="transition-colors duration-150 hover:text-cta">{s.nav}</a>
+      </h3>
+      <p class="mt-2 max-w-[46ch] text-sm text-muted">{s.result}</p>
+      <p class="mt-1 max-w-[46ch] text-sm text-muted">{s.fromNote}</p>
+    </div>
+
+    <div class="shrink-0 sm:w-56 sm:text-right">
+      <p class="font-head text-2xl font-semibold">{s.from}</p>
+      <p class="text-sm text-muted">{s.time}</p>
+      <a href={u('/zapys/')} data-book={`row-${s.slug}`} class="eyebrow mt-2 inline-flex items-center text-cta hover:underline">
+        Обрати час →
+      </a>
+    </div>
+  </div>
+</li>

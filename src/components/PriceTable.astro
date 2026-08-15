@@ -3,12 +3,13 @@ import type { Group } from '../data/services';
 interface Props { groups: Group[]; idPrefix?: string }
 const { groups, idPrefix = '' } = Astro.props;
 const anchor = (t: string) => idPrefix + t.toLowerCase().replace(/[^a-zа-яіїєґ0-9]+/gi, '-');
+// Прайс набран как меню: волосяная линейка между строками, цена антиквой, без зебры и рамок.
 ---
 
 {groups.length > 1 && (
-  <nav aria-label="Розділи прайсу" class="mb-6 flex flex-wrap gap-2">
+  <nav aria-label="Розділи прайсу" class="mb-10 flex flex-wrap gap-x-6 gap-y-2">
     {groups.map((g) => (
-      <a href={`#${anchor(g.title)}`} class="inline-flex items-center rounded-full bg-accent px-4 py-2 text-sm font-semibold">
+      <a href={`#${anchor(g.title)}`} class="eyebrow inline-flex items-center border-b border-accent pb-1 text-muted hover:text-cta">
         {g.title}
       </a>
     ))}
@@ -16,24 +17,24 @@ const anchor = (t: string) => idPrefix + t.toLowerCase().replace(/[^a-zа-яії
 )}
 
 {groups.map((g) => (
-  <section id={anchor(g.title)} class="mb-8 scroll-mt-24">
+  <section id={anchor(g.title)} class="mb-14 scroll-mt-24">
     <h3 class="text-[length:var(--text-h3)]">{g.title}</h3>
-    {g.note && <p class="mt-2 max-w-[var(--measure)] text-sm text-text/70">{g.note}</p>}
-    <table class="mt-4 w-full border-collapse text-left">
+    {g.note && <p class="mt-2 max-w-[var(--measure)] text-sm text-muted">{g.note}</p>}
+    <table class="mt-6 w-full border-collapse text-left">
       <caption class="sr-only">{g.title}: ціни та тривалість</caption>
       <thead>
-        <tr class="border-b border-text/10 text-sm">
-          <th scope="col" class="py-2 pr-4 font-semibold">Послуга</th>
-          <th scope="col" class="py-2 pr-4 font-semibold">Ціна</th>
-          <th scope="col" class="py-2 font-semibold">Тривалість</th>
+        <tr class="border-b border-accent">
+          <th scope="col" class="eyebrow py-2 pr-4 text-muted">Послуга</th>
+          <th scope="col" class="eyebrow py-2 pr-4 text-muted">Ціна</th>
+          <th scope="col" class="eyebrow py-2 text-muted">Тривалість</th>
         </tr>
       </thead>
       <tbody>
         {g.rows.map((r) => (
-          <tr class="border-b border-text/10 odd:bg-surface">
-            <td class="py-3 pr-4">{r.name}</td>
-            <td class="py-3 pr-4 text-sm font-semibold whitespace-nowrap">{r.price}</td>
-            <td class="py-3 text-sm whitespace-nowrap">{r.time}</td>
+          <tr class="border-b border-accent/50">
+            <td class="py-4 pr-4">{r.name}</td>
+            <td class="py-4 pr-4 font-head text-xl font-semibold whitespace-nowrap">{r.price}</td>
+            <td class="py-4 text-sm whitespace-nowrap text-muted">{r.time}</td>
           </tr>
         ))}
       </tbody>

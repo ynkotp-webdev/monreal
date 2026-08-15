@@ -14,17 +14,17 @@ const anchor = (slug: string) => 'p-' + slug;
   title="Ціни студії краси у Львові — прайс Mon Real Beauté"
   description="Прайс студії краси Mon Real Beauté у Львові: стрижки від 400 грн, фарбування від 780 грн, манікюр від 180 грн, макіяж від 450 грн. Ціна й тривалість кожної послуги.">
 
-  <section class="mx-auto max-w-6xl px-4 pt-8">
-    <nav aria-label="Хлібні крихти" class="text-sm">
-      <a href={u('/')} class="underline">Головна</a> → <span>Ціни</span>
+  <section class="mx-auto max-w-7xl px-5 pt-12 lg:px-10">
+    <nav aria-label="Хлібні крихти" class="eyebrow text-muted">
+      <a href={u('/')} class="hover:text-cta">Головна</a> → <span>Ціни</span>
     </nav>
-    <h1 class="mt-4 text-[length:var(--text-h1)]">Ціни студії краси у Львові</h1>
+    <h1 class="mt-5 text-[length:var(--text-h1)]">Ціни студії краси у Львові</h1>
     <p class="mt-4 max-w-[var(--measure)]">
       Прайс однаковий на обох адресах. Тривалість орієнтовна — точний час майстер називає при записі.
       Там, де стоїть «від», під заголовком розділу написано, що саме змінює суму.
     </p>
 
-    <div class="mt-6 rounded-md bg-surface p-6">
+    <div class="mt-6 rounded-md bg-surface p-8">
       <p class="font-semibold">Що входить у вартість і що оплачується окремо</p>
       <ul class="mt-3 max-w-[var(--measure)] list-disc space-y-1 pl-5 text-sm">
         <li>консультація майстра перед перукарськими послугами — безкоштовно;</li>
@@ -36,9 +36,9 @@ const anchor = (slug: string) => 'p-' + slug;
       <div class="mt-4"><BookBtn place="price-top" /></div>
     </div>
 
-    <nav aria-label="Розділи прайсу" class="mt-8 flex flex-wrap gap-2">
+    <nav aria-label="Розділи прайсу" class="mt-10 flex flex-wrap gap-x-6 gap-y-2">
       {withPrice.map((s) => (
-        <a href={`#${anchor(s.slug)}`} class="inline-flex items-center rounded-full bg-accent px-4 py-2 text-sm font-semibold">{s.nav}</a>
+        <a href={`#${anchor(s.slug)}`} class="eyebrow inline-flex items-center border-b border-accent pb-1 text-muted hover:text-cta">{s.nav}</a>
       ))}
     </nav>
 
@@ -49,7 +49,7 @@ const anchor = (slug: string) => 'p-' + slug;
         <div class="mt-6"><PriceTable groups={s.groups} idPrefix={`${s.slug}-`} /></div>
         <div class="flex flex-wrap gap-3">
           <BookBtn place={`price-${s.slug}`} label="Обрати час" />
-          <a href={u(`/poslugy/${s.slug}/`)} class="inline-flex items-center rounded-md border border-text/20 px-6 py-3 text-sm font-semibold">Про послугу</a>
+          <a href={u(`/poslugy/${s.slug}/`)} class="inline-flex items-center rounded-md border border-text/25 px-6 py-3 text-sm font-semibold">Про послугу</a>
         </div>
       </section>
     ))}
@@ -62,7 +62,7 @@ const anchor = (slug: string) => 'p-' + slug;
       </p>
       <div class="mt-4 flex flex-wrap gap-3">
         <BookBtn place="price-kosmetologiya" label="Записатися на консультацію" />
-        <a href={u('/poslugy/kosmetologiya/')} class="inline-flex items-center rounded-md border border-text/20 px-6 py-3 text-sm font-semibold">Про напрям</a>
+        <a href={u('/poslugy/kosmetologiya/')} class="inline-flex items-center rounded-md border border-text/25 px-6 py-3 text-sm font-semibold">Про напрям</a>
       </div>
     </section>
   </section>

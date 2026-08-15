@@ -3,8 +3,9 @@ import '../styles/global.css';
 import { NAME, CITY, NAV, LOCATIONS, HOURS, HOURS_SCHEMA, SOCIAL, EMAIL, BOOKING_URL, GA_ID, SITE, u } from '../consts';
 import BookBtn from '../components/BookBtn.astro';
 
-interface Props { title: string; description: string; heroBelow?: boolean }
-const { title, description } = Astro.props;
+interface Props { title: string; description: string; overHero?: boolean }
+// overHero: шапка ложится поверх полноэкранного фото первого экрана, светлым по тёмному
+const { title, description, overHero = false } = Astro.props;
 const path = Astro.url.pathname;
 
 // LocalBusiness на каждый адрес: у салона две точки (SEO-013)
@@ -13,7 +14,7 @@ const schema = LOCATIONS.map((l) => ({
   '@type': 'BeautySalon',
   name: NAME,
   url: SITE,
-  image: SITE + '/img/hero-1600.webp',
+  image: SITE + '/img/hero-team-1800.webp',
   telephone: l.phone,
   email: EMAIL,
   priceRange: '₴₴',
@@ -27,6 +28,10 @@ const schema = LOCATIONS.map((l) => ({
   openingHours: HOURS_SCHEMA,
   sameAs: [SOCIAL.instagram, SOCIAL.facebook],
 }));
+
+// Шапка на головній — суцільна темна смуга, а не накладка поверх фото: інакше світлий текст
+// лягає на світлу стіну знімка, і контраст перестає бути гарантованим (low-contrast, text-occlusion).
+const head = overHero ? 'relative z-30 bg-text text-bg' : 'relative border-b border-accent/50 text-text';
 ---
 
 <!doctype html>
@@ -42,11 +47,11 @@ const schema = LOCATIONS.map((l) => ({
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="uk_UA" />
-    <meta property="og:image" content={SITE + '/img/hero-1600.webp'} />
-    <link rel="preload" href={u('/fonts/open-sans-400.woff2')} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={u('/fonts/montserrat-700.woff2')} as="font" type="font/woff2" crossorigin />
+    <meta property="og:image" content={SITE + '/img/hero-team-1800.webp'} />
+    <link rel="preload" href={u('/fonts/onest-400.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={u('/fonts/cormorant-600.woff2')} as="font" type="font/woff2" crossorigin />
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
-    {/* TODO(клиент): заменить GA_ID в src/consts.ts на реальный — иначе события никуда не идут */}
+    {/* TODO(клиент): заменить GA_ID в src/consts.ts на реальный, иначе события никуда не идут */}
     <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}></script>
     <script is:inline define:vars={{ GA_ID }}>
       window.dataLayer = window.dataLayer || [];
@@ -59,21 +64,24 @@ const schema = LOCATIONS.map((l) => ({
   <body class="bg-bg text-text">
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-bg focus:p-4">Перейти до вмісту</a>
 
-    <header class="border-b border-text/10">
-      <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
-        <a href={u('/')} class="flex items-center font-head text-[length:var(--text-h3)] font-bold tracking-wide">Mon&nbsp;Real&nbsp;Beauté</a>
+    <header class={head}>
+      <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-x-8 gap-y-1 px-5 py-4 lg:px-10">
+        <a href={u('/')} class="flex flex-col justify-center leading-none">
+          <span class="font-head text-2xl font-semibold">Mon Real</span>
+          <span class="eyebrow text-[0.6875rem] opacity-80">Beauté · Львів</span>
+        </a>
 
-        {/* Одно меню на оба брейкпоинта: дубль DOM читается скринридером дважды и ломает счёт пунктов */}
+        {/* Одно меню на оба брейкпоинта: дубль DOM читается скринридером дважды */}
         <nav aria-label="Головне меню" class="order-3 w-full md:order-none md:w-auto">
           <details class="nav-details">
-            <summary class="flex cursor-pointer list-none items-center py-2 text-sm font-semibold">Меню</summary>
-            <ul class="pb-2 md:flex md:gap-6 md:pb-0">
+            <summary class="eyebrow flex cursor-pointer list-none items-center">Меню</summary>
+            <ul class="pb-2 md:flex md:gap-8 md:pb-0">
               {NAV.map((i) => (
                 <li>
                   <a
                     href={u(i.href)}
-                    aria-current={path.startsWith(u(i.href)) ? 'page' : undefined}
-                    class="flex items-center py-2 text-sm font-semibold hover:text-cta md:py-0">{i.label}</a>
+                    aria-current={path.endsWith(i.href) ? 'page' : undefined}
+                    class="eyebrow flex items-center opacity-90 transition-opacity duration-150 hover:opacity-60">{i.label}</a>
                 </li>
               ))}
             </ul>
@@ -83,8 +91,8 @@ const schema = LOCATIONS.map((l) => ({
         <a href={`tel:${LOCATIONS[0].phone}`} class="ml-auto flex items-center text-sm font-semibold whitespace-nowrap">
           {LOCATIONS[0].phoneLabel}
         </a>
-        {/* На мобильном целевое действие держит нижняя sticky-панель, дубль в шапке не нужен */}
-        <BookBtn place="header" label="Записатися" class="max-sm:hidden" />
+        {/* На мобильном целевое действие держит нижняя панель, дубль в шапке не нужен */}
+        <BookBtn place="header" label="Записатися" class="max-sm:hidden" variant={overHero ? 'onDark' : 'primary'} />
       </div>
     </header>
 
@@ -92,53 +100,56 @@ const schema = LOCATIONS.map((l) => ({
       <slot />
     </main>
 
-    <footer class="mt-20 border-t border-text/10 bg-surface">
-      <div class="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4">
-        <div>
-          <p class="font-head text-[length:var(--text-h3)] font-bold">Mon Real Beauté</p>
-          <p class="mt-2 text-sm">Студія краси у Львові: волосся, нігті, візаж, косметологія.</p>
-          <div class="mt-4 flex gap-3">
-            <a href={SOCIAL.instagram} class="flex items-center text-sm font-semibold underline" rel="noopener">Instagram</a>
-            <a href={SOCIAL.facebook} class="flex items-center text-sm font-semibold underline" rel="noopener">Facebook</a>
-          </div>
-        </div>
+    <footer class="mt-24 bg-text text-bg">
+      <div class="mx-auto max-w-7xl px-5 py-16 lg:px-10">
+        <p class="font-head text-4xl font-semibold">Mon Real Beauté</p>
+        <p class="eyebrow mt-2 text-accent">Студія краси у Львові</p>
 
-        {LOCATIONS.map((l) => (
+        <div class="mt-12 grid gap-10 border-t border-bg/20 pt-10 sm:grid-cols-2 lg:grid-cols-4">
+          {LOCATIONS.map((l) => (
+            <div>
+              <p class="eyebrow text-accent">{l.street}</p>
+              <p class="mt-2 text-sm opacity-80">{l.landmark}</p>
+              <p class="mt-3"><a href={`tel:${l.phone}`} class="inline-flex items-center font-semibold">{l.phoneLabel}</a></p>
+              <p><a href={l.maps} class="inline-flex items-center text-sm opacity-80 underline" rel="noopener">Прокласти маршрут</a></p>
+            </div>
+          ))}
+
           <div>
-            <p class="font-semibold">{l.street}</p>
-            <p class="text-sm">{l.landmark}</p>
-            <p class="mt-2"><a href={`tel:${l.phone}`} class="inline-flex items-center text-sm font-semibold">{l.phoneLabel}</a></p>
-            <p><a href={l.maps} class="inline-flex items-center text-sm underline" rel="noopener">Прокласти маршрут</a></p>
+            <p class="eyebrow text-accent">Графік</p>
+            {HOURS.map((h) => <p class="mt-2 text-sm">{h.days}, {h.time}</p>)}
+            <p class="mt-3 text-sm"><a href={`mailto:${EMAIL}`} class="inline-flex items-center underline">{EMAIL}</a></p>
           </div>
-        ))}
 
-        <div>
-          <p class="font-semibold">Графік роботи</p>
-          {HOURS.map((h) => <p class="text-sm">{h.days}, {h.time}</p>)}
-          <p class="mt-2 text-sm"><a href={`mailto:${EMAIL}`} class="inline-flex items-center underline">{EMAIL}</a></p>
+          <div>
+            <p class="eyebrow text-accent">Ми в мережах</p>
+            <p class="mt-2"><a href={SOCIAL.instagram} class="inline-flex items-center text-sm underline" rel="noopener">Instagram</a></p>
+            <p><a href={SOCIAL.facebook} class="inline-flex items-center text-sm underline" rel="noopener">Facebook</a></p>
+            <p><a href={SOCIAL.google} class="inline-flex items-center text-sm underline" rel="noopener">Google Maps</a></p>
+          </div>
         </div>
-      </div>
 
-      <div class="mx-auto flex max-w-6xl flex-wrap gap-x-6 gap-y-1 border-t border-text/10 px-4 py-6 text-sm">
-        <a href={u('/polityka-konfidenciynosti/')} class="flex items-center underline">Політика конфіденційності</a>
-        <a href={u('/oferta/')} class="flex items-center underline">Правила візиту та умови надання послуг</a>
-        <span class="flex items-center">© 2026 Студія краси Mon Real Beauté</span>
+        <div class="mt-12 flex flex-wrap gap-x-8 gap-y-1 border-t border-bg/20 pt-6 text-sm opacity-70">
+          <a href={u('/polityka-konfidenciynosti/')} class="flex items-center underline">Політика конфіденційності</a>
+          <a href={u('/oferta/')} class="flex items-center underline">Правила візиту та умови надання послуг</a>
+          <span class="flex items-center">© 2026 Студія краси Mon Real Beauté</span>
+        </div>
       </div>
     </footer>
 
-    {/* Sticky-панель записи: появляется после первого экрана, прячется при открытом виджете */}
-    <div class="sticky-cta fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-text/10 bg-bg/95 p-3 backdrop-blur md:hidden">
-      <a href={`tel:${LOCATIONS[0].phone}`} class="flex flex-1 items-center justify-center rounded-md border border-text/20 px-4 py-3 text-sm font-semibold">
+    {/* Sticky-панель записи: прячется при открытом виджете */}
+    <div class="sticky-cta fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-accent bg-bg/95 p-3 backdrop-blur md:hidden">
+      <a href={`tel:${LOCATIONS[0].phone}`} class="flex flex-1 items-center justify-center rounded-md border border-text/25 px-4 py-3 text-sm font-semibold">
         Зателефонувати
       </a>
       <BookBtn place="sticky" label="Записатися онлайн" class="flex-1" />
     </div>
     <div class="h-20 md:hidden"></div>
 
-    {/* m-auto обязателен: preflight Tailwind обнуляет margin, и штатное центрирование dialog ломается */}
-    <dialog id="booking" class="m-auto w-[min(96vw,26rem)] rounded-md p-0 backdrop:bg-text/60">
-      <div class="flex items-center justify-between gap-4 border-b border-text/10 px-4 py-3">
-        <h2 class="font-head text-base font-bold">Онлайн-запис</h2>
+    {/* m-auto обязателен: preflight Tailwind обнуляет margin, штатное центрирование dialog ломается */}
+    <dialog id="booking" class="m-auto w-[min(96vw,26rem)] rounded-md bg-bg p-0">
+      <div class="flex items-center justify-between gap-4 border-b border-accent px-4 py-3">
+        <h2 class="font-head text-xl font-semibold">Онлайн-запис</h2>
         <button type="button" data-close class="flex items-center px-2 text-sm font-semibold">Закрити</button>
       </div>
       <iframe

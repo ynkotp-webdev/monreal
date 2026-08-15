@@ -1,12 +1,14 @@
 ---
 import { u } from '../consts';
 // Кнопка записи. Без JS ведёт на /zapys/, с JS открывает модальный виджет (DES-017: один интерфейс записи).
-interface Props { place: string; label?: string; variant?: 'primary' | 'secondary'; class?: string }
+interface Props { place: string; label?: string; variant?: 'primary' | 'secondary' | 'onDark'; class?: string }
 const { place, label = 'Записатися онлайн', variant = 'primary', class: cls = '' } = Astro.props;
-const base = 'inline-flex items-center justify-center gap-2 rounded-md px-6 py-3 text-sm font-semibold transition-colors duration-150';
-const styles = variant === 'primary'
-  ? 'bg-cta text-cta-text hover:bg-text hover:text-bg'
-  : 'border border-text/20 text-text hover:bg-surface';
+const base = 'inline-flex items-center justify-center gap-2 rounded-md px-7 py-3 text-sm font-semibold tracking-wide transition-colors duration-150';
+const styles = {
+  primary: 'bg-cta text-cta-text hover:bg-text',
+  secondary: 'border border-text/25 text-text hover:bg-surface',
+  onDark: 'bg-bg text-text hover:bg-accent',
+}[variant];
 ---
 
 <a href={u('/zapys/')} data-book={place} class={`${base} ${styles} ${cls}`}>{label}</a>

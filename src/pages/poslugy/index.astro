@@ -1,7 +1,7 @@
 ---
 import { u } from '../../consts';
 import Base from '../../layouts/Base.astro';
-import ServiceCard from '../../components/ServiceCard.astro';
+import ServiceRow from '../../components/ServiceRow.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { SERVICES } from '../../data/services';
 ---
@@ -10,21 +10,21 @@ import { SERVICES } from '../../data/services';
   title="Послуги студії краси у Львові — Mon Real Beauté"
   description="Перукарські послуги, манікюр і педикюр, візаж, лікування волосся та косметологія у Львові. Ціни, тривалість і онлайн-запис на кожну послугу.">
 
-  <section class="mx-auto max-w-6xl px-4 pt-8">
-    <nav aria-label="Хлібні крихти" class="text-sm">
-      <a href={u('/')} class="underline">Головна</a> → <span>Послуги</span>
+  <section class="mx-auto max-w-7xl px-5 pt-12 lg:px-10">
+    <nav aria-label="Хлібні крихти" class="eyebrow text-muted">
+      <a href={u('/')} class="hover:text-cta">Головна</a> → <span>Послуги</span>
     </nav>
-    <h1 class="mt-4 text-[length:var(--text-h1)]">Послуги студії краси у Львові</h1>
-    <p class="mt-4 max-w-[var(--measure)]">
-      Пʼять напрямів на двох адресах. У кожної послуги відкрита ціна й приблизна тривалість — щоб
+    <h1 class="mt-5 max-w-[18ch] text-[length:var(--text-h1)]">Послуги студії краси у Львові</h1>
+    <p class="mt-5 max-w-[var(--measure)] text-muted">
+      Пʼять напрямів на двох адресах. У кожної послуги відкрита ціна й приблизна тривалість, щоб
       можна було спланувати день, а не тільки візит.
     </p>
 
-    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {SERVICES.map((s) => <ServiceCard s={s} />)}
-    </div>
+    <ul class="mt-12 border-b border-accent/60">
+      {SERVICES.map((s, i) => <ServiceRow s={s} n={i + 1} />)}
+    </ul>
 
-    <p class="mt-6"><a href={u('/price/')} class="inline-flex items-center font-semibold underline">Повний прайс на одній сторінці</a></p>
+    <p class="mt-8"><a href={u('/price/')} class="eyebrow inline-flex items-center border-b border-cta pb-1 text-cta">Повний прайс на одній сторінці</a></p>
   </section>
 
   <CtaBand place="poslugy" />

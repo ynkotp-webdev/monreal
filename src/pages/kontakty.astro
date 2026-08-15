@@ -8,22 +8,22 @@ import { LOCATIONS, HOURS, EMAIL, SOCIAL, u } from '../consts';
   title="Контакти студії краси Mon Real Beauté у Львові"
   description="Дві адреси студії краси Mon Real Beauté у Львові: пр-т Чорновола, 67-Б біля ТЦ «Інтерсіті» та вул. Шевченка, 21. Телефони, графік роботи, маршрут і карта.">
 
-  <section class="mx-auto max-w-6xl px-4 pt-8">
-    <nav aria-label="Хлібні крихти" class="text-sm">
-      <a href={u('/')} class="underline">Головна</a> → <span>Контакти</span>
+  <section class="mx-auto max-w-7xl px-5 pt-12 lg:px-10">
+    <nav aria-label="Хлібні крихти" class="eyebrow text-muted">
+      <a href={u('/')} class="hover:text-cta">Головна</a> → <span>Контакти</span>
     </nav>
-    <h1 class="mt-4 text-[length:var(--text-h1)]">Контакти студії краси у Львові</h1>
+    <h1 class="mt-5 text-[length:var(--text-h1)]">Контакти студії краси у Львові</h1>
 
     <div class="mt-8 grid gap-4 sm:grid-cols-2">
       {LOCATIONS.map((l) => (
-        <div class="rounded-md bg-surface p-6">
+        <div class="rounded-md bg-surface p-8">
           <h2 class="text-[length:var(--text-h3)]">{l.street}</h2>
           <p class="mt-1 text-sm">{l.landmark}</p>
           <p class="mt-3 text-sm">Львів, 79000</p>
           <p class="mt-3 text-sm">{HOURS.map((h) => `${h.days} — ${h.time}`).join(' · ')}</p>
           <div class="mt-4 flex flex-wrap gap-2">
-            <a href={`tel:${l.phone}`} class="inline-flex items-center rounded-md border border-text/20 bg-bg px-4 py-3 text-sm font-semibold">{l.phoneLabel}</a>
-            <a href={l.maps} rel="noopener" class="inline-flex items-center rounded-md border border-text/20 bg-bg px-4 py-3 text-sm font-semibold">Прокласти маршрут</a>
+            <a href={`tel:${l.phone}`} class="inline-flex items-center rounded-md border border-text/25 bg-bg px-4 py-3 text-sm font-semibold">{l.phoneLabel}</a>
+            <a href={l.maps} rel="noopener" class="inline-flex items-center rounded-md border border-text/25 bg-bg px-4 py-3 text-sm font-semibold">Прокласти маршрут</a>
           </div>
         </div>
       ))}
@@ -41,9 +41,9 @@ import { LOCATIONS, HOURS, EMAIL, SOCIAL, u } from '../consts';
           Пошта: <a href={`mailto:${EMAIL}`} class="underline">{EMAIL}</a>
         </p>
         <div class="mt-4 flex flex-wrap gap-3">
-          <a href={SOCIAL.instagram} rel="noopener" class="inline-flex items-center rounded-md border border-text/20 px-6 py-3 text-sm font-semibold">Instagram</a>
-          <a href={SOCIAL.facebook} rel="noopener" class="inline-flex items-center rounded-md border border-text/20 px-6 py-3 text-sm font-semibold">Facebook</a>
-          <a href={SOCIAL.google} rel="noopener" class="inline-flex items-center rounded-md border border-text/20 px-6 py-3 text-sm font-semibold">Google Maps</a>
+          <a href={SOCIAL.instagram} rel="noopener" class="inline-flex items-center rounded-md border border-text/25 px-6 py-3 text-sm font-semibold">Instagram</a>
+          <a href={SOCIAL.facebook} rel="noopener" class="inline-flex items-center rounded-md border border-text/25 px-6 py-3 text-sm font-semibold">Facebook</a>
+          <a href={SOCIAL.google} rel="noopener" class="inline-flex items-center rounded-md border border-text/25 px-6 py-3 text-sm font-semibold">Google Maps</a>
         </div>
         <div class="mt-6"><BookBtn place="kontakty" /></div>
       </div>

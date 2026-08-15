@@ -2,49 +2,51 @@
 /* DESIGN.md/PRODUCT.md содержат слова вроде `rounded:` — сканер Tailwind делал из них мёртвые утилиты */
 @source not "../../*.md";
 
-/* Шрифты: подмножество кириллица + базовая латиница, 45 КБ комплект (BRG-003) */
+/* Шрифты: подмножество кириллица + базовая латиница, 60 КБ комплект (BRG-003) */
 @font-face {
-  font-family: 'Montserrat';
-  src: url('/fonts/montserrat-700.woff2') format('woff2');
-  font-weight: 700;
+  font-family: 'Cormorant';
+  src: url('/fonts/cormorant-600.woff2') format('woff2');
+  font-weight: 600;
   font-display: swap;
 }
 @font-face {
-  font-family: 'Open Sans';
-  src: url('/fonts/open-sans-400.woff2') format('woff2');
+  font-family: 'Onest';
+  src: url('/fonts/onest-400.woff2') format('woff2');
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
-  font-family: 'Open Sans';
-  src: url('/fonts/open-sans-600.woff2') format('woff2');
+  font-family: 'Onest';
+  src: url('/fonts/onest-600.woff2') format('woff2');
   font-weight: 600;
   font-display: swap;
 }
 
-/* Токены из DESIGN.md. Сегмент A-mass: база design-tokens.md + мас-маркет блок */
+/* Палитра снята с фотографий салона: кремовые стены и мебель, сиреневая вывеска в залі.
+   Контраст каждой пары пересчитан, значения — в DESIGN.md. */
 @theme {
-  --color-bg: #ffffff;
-  --color-surface: #f8f9fa;
-  --color-text: #212529;
-  --color-accent: #ffd8cc;
-  --color-cta: #c63f26;
+  --color-bg: #f8f6f9;          /* світла сирень зі стіни, не дефолтний крем */
+  --color-surface: #efe9f1;     /* сиреневий беж */
+  --color-text: #2a2226;        /* тёплий графіт, 14.6:1 на bg */
+  --color-muted: #60555b;       /* вторинний текст: 6.6:1 на bg, 5.4:1 на найтемнішій плашці */
+  --color-accent: #c7b3ce;      /* сирень зі стіни — лінії й декор, НЕ текст */
+  --color-soft: #e7deea;        /* плашки; текст на ній 9.9:1 */
+  --color-cta: #5b3a5e;         /* аубержин, 9.5:1 з білим */
   --color-cta-text: #ffffff;
 
-  --font-head: 'Montserrat', system-ui, sans-serif;
-  --font-body: 'Open Sans', system-ui, sans-serif;
+  --font-head: 'Cormorant', Georgia, serif;
+  --font-body: 'Onest', system-ui, sans-serif;
 
-  --text-body: clamp(1rem, 0.98rem + 0.1vw, 1.0625rem);
-  --text-h3: clamp(1.25rem, 1.19rem + 0.26vw, 1.42rem);
-  --text-h2: clamp(1.563rem, 1.44rem + 0.5vw, 1.888rem);
-  --text-h1: clamp(1.953rem, 1.74rem + 0.86vw, 2.52rem);
+  /* Антиква работает только крупно: шаг шкалы от 1.3 до 4 (BRG-003, flat-type-hierarchy) */
+  --text-body: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+  --text-h3: clamp(1.35rem, 1.25rem + 0.4vw, 1.6rem);
+  --text-h2: clamp(2rem, 1.6rem + 1.6vw, 2.9rem);
+  --text-h1: clamp(2.6rem, 1.7rem + 3.6vw, 4.5rem);
 
-  --radius-md: 0.5rem;
+  --radius-md: 0.25rem;
 }
 
-:root {
-  --measure: 68ch;
-}
+:root { --measure: 62ch; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -61,31 +63,45 @@ body {
   color: var(--color-text);
   font-family: var(--font-body);
   font-size: var(--text-body);
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
-h1, h2, h3 { font-family: var(--font-head); font-weight: 700; line-height: 1.15; }
+h1, h2, h3 {
+  font-family: var(--font-head);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
 
-/* Тач-цель 44px: ссылки в прайсе и иконки тоже (MOB-002) */
+/* Надзаголовок вразрядку — основной интерфейсный маркер этой системы.
+   14px — нижняя граница, ниже начинается undersized-ui-text. */
+.eyebrow {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.rule { border-top: 1px solid var(--color-accent); }
+
+/* Тач-цель 44px (MOB-002) */
 a, button, summary { min-height: 2.75rem; }
 a:focus-visible, button:focus-visible, summary:focus-visible {
-  outline: 3px solid var(--color-cta);
-  outline-offset: 2px;
+  outline: 2px solid var(--color-cta);
+  outline-offset: 3px;
 }
 
 .prose-uk { max-width: var(--measure); }
 .prose-uk p + p { margin-top: 1rem; }
 
-/* Меню: на десктопе <details> раскрыт всегда, бургер прячется.
-   ::details-content нужен из-за content-visibility в UA-стилях новых Chrome. */
+/* Меню на десктопе раскрыто всегда; ::details-content — из-за content-visibility в UA-стилях Chrome */
 @media (min-width: 48rem) {
   .nav-details > summary { display: none; }
   .nav-details > ul { display: flex; }
   .nav-details::details-content { content-visibility: visible; block-size: auto; }
 }
 
-/* Модальный виджет записи */
-dialog::backdrop { background: rgb(33 37 41 / 0.6); }
+dialog::backdrop { background: rgb(42 34 38 / 0.65); }
 
 /* Sticky-панель уступает открытому виджету (PLB-080) */
 body:has(dialog[open]) .sticky-cta { display: none; }
