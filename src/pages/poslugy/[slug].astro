@@ -4,7 +4,7 @@ import BookBtn from '../../components/BookBtn.astro';
 import PriceTable from '../../components/PriceTable.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { SERVICES } from '../../data/services';
-import { SOCIAL } from '../../consts';
+import { SOCIAL, u } from '../../consts';
 
 export function getStaticPaths() {
   return SERVICES.map((s) => ({ params: { slug: s.slug }, props: { s } }));
@@ -17,7 +17,7 @@ const other = SERVICES.filter((x) => x.slug !== s.slug);
 
   <article class="mx-auto max-w-6xl px-4 pt-8">
     <nav aria-label="Хлібні крихти" class="text-sm">
-      <a href="/" class="underline">Головна</a> → <a href="/poslugy/" class="underline">Послуги</a> → <span>{s.nav}</span>
+      <a href={u('/')} class="underline">Головна</a> → <a href={u('/poslugy/')} class="underline">Послуги</a> → <span>{s.nav}</span>
     </nav>
 
     {/* 1. Результат */}
@@ -62,7 +62,7 @@ const other = SERVICES.filter((x) => x.slug !== s.slug);
 
         {/* 6. Докази */}
         <h2 class="mt-12 text-[length:var(--text-h2)]">Роботи та відгуки</h2>
-        <img src={s.image} width="700" height="900" loading="lazy" decoding="async"
+        <img src={u(s.image)} width="700" height="900" loading="lazy" decoding="async"
           alt={`Приклад роботи: ${s.nav.toLowerCase()} у студії Mon Real Beauté`}
           class="mt-4 w-full max-w-sm rounded-md object-cover" />
         <div class="mt-4 flex flex-wrap gap-3">
@@ -78,7 +78,7 @@ const other = SERVICES.filter((x) => x.slug !== s.slug);
         <p class="mt-4 text-sm">Інші напрями:</p>
         <ul class="mt-2 space-y-1">
           {other.map((o) => (
-            <li><a href={`/poslugy/${o.slug}/`} class="inline-flex items-center text-sm underline">{o.nav}</a></li>
+            <li><a href={u(`/poslugy/${o.slug}/`)} class="inline-flex items-center text-sm underline">{o.nav}</a></li>
           ))}
         </ul>
       </aside>

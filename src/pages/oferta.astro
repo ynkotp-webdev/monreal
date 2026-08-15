@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import BookBtn from '../components/BookBtn.astro';
-import { LOCATIONS, HOURS, EMAIL, NAME } from '../consts';
+import { LOCATIONS, HOURS, EMAIL, NAME, u } from '../consts';
 // ЧЕРНОВИК. Условия составлены по фактам с сайта клиента (передоплаты нет, два адреса, график).
 // Юридические реквизиты ФОП и правила повернення коштів клиент подтверждает отдельно.
 ---
@@ -12,7 +12,7 @@ import { LOCATIONS, HOURS, EMAIL, NAME } from '../consts';
 
   <section class="mx-auto max-w-6xl px-4 pt-8">
     <nav aria-label="Хлібні крихти" class="text-sm">
-      <a href="/" class="underline">Головна</a> → <span>Правила візиту</span>
+      <a href={u('/')} class="underline">Головна</a> → <span>Правила візиту</span>
     </nav>
     <h1 class="mt-4 text-[length:var(--text-h1)]">Правила візиту та умови надання послуг</h1>
     <p class="mt-4 max-w-[var(--measure)]">
@@ -38,7 +38,7 @@ import { LOCATIONS, HOURS, EMAIL, NAME } from '../consts';
       <p>Дитячі стрижки робимо; дитина має бути з дорослим. Просимо не залишати дітей без нагляду в залі — там працюють інструменти й гарячі прилади.</p>
 
       <h2 class="mt-8 text-[length:var(--text-h2)]">Персональні дані</h2>
-      <p>Ім’я й телефон із форми запису обробляються за <a href="/polityka-konfidenciynosti/" class="underline">політикою конфіденційності</a>.</p>
+      <p>Ім’я й телефон із форми запису обробляються за <a href={u('/polityka-konfidenciynosti/')} class="underline">політикою конфіденційності</a>.</p>
 
       <h2 class="mt-8 text-[length:var(--text-h2)]">Контакти</h2>
       <p>{NAME}, Львів. {LOCATIONS.map((l) => `${l.street} — ${l.phoneLabel}`).join('; ')}. Графік: {HOURS.map((h) => `${h.days} ${h.time}`).join(', ')}. Пошта: <a href={`mailto:${EMAIL}`} class="underline">{EMAIL}</a>.</p>

@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import BookBtn from '../components/BookBtn.astro';
-import { LOCATIONS, HOURS, EMAIL, SOCIAL } from '../consts';
+import { LOCATIONS, HOURS, EMAIL, SOCIAL, u } from '../consts';
 ---
 
 <Base
@@ -10,7 +10,7 @@ import { LOCATIONS, HOURS, EMAIL, SOCIAL } from '../consts';
 
   <section class="mx-auto max-w-6xl px-4 pt-8">
     <nav aria-label="Хлібні крихти" class="text-sm">
-      <a href="/" class="underline">Головна</a> → <span>Контакти</span>
+      <a href={u('/')} class="underline">Головна</a> → <span>Контакти</span>
     </nav>
     <h1 class="mt-4 text-[length:var(--text-h1)]">Контакти студії краси у Львові</h1>
 

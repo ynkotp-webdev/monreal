@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { NAME, CITY, NAV, LOCATIONS, HOURS, HOURS_SCHEMA, SOCIAL, EMAIL, BOOKING_URL, GA_ID, SITE } from '../consts';
+import { NAME, CITY, NAV, LOCATIONS, HOURS, HOURS_SCHEMA, SOCIAL, EMAIL, BOOKING_URL, GA_ID, SITE, u } from '../consts';
 import BookBtn from '../components/BookBtn.astro';
 
 interface Props { title: string; description: string; heroBelow?: boolean }
@@ -34,7 +34,7 @@ const schema = LOCATIONS.map((l) => ({
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={new URL(path, SITE).href} />
@@ -43,8 +43,8 @@ const schema = LOCATIONS.map((l) => ({
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="uk_UA" />
     <meta property="og:image" content={SITE + '/img/hero-1600.webp'} />
-    <link rel="preload" href="/fonts/open-sans-400.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/montserrat-700.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={u('/fonts/open-sans-400.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={u('/fonts/montserrat-700.woff2')} as="font" type="font/woff2" crossorigin />
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     {/* TODO(клиент): заменить GA_ID в src/consts.ts на реальный — иначе события никуда не идут */}
     <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}></script>
@@ -61,7 +61,7 @@ const schema = LOCATIONS.map((l) => ({
 
     <header class="border-b border-text/10">
       <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
-        <a href="/" class="flex items-center font-head text-[length:var(--text-h3)] font-bold tracking-wide">Mon&nbsp;Real&nbsp;Beauté</a>
+        <a href={u('/')} class="flex items-center font-head text-[length:var(--text-h3)] font-bold tracking-wide">Mon&nbsp;Real&nbsp;Beauté</a>
 
         {/* Одно меню на оба брейкпоинта: дубль DOM читается скринридером дважды и ломает счёт пунктов */}
         <nav aria-label="Головне меню" class="order-3 w-full md:order-none md:w-auto">
@@ -71,8 +71,8 @@ const schema = LOCATIONS.map((l) => ({
               {NAV.map((i) => (
                 <li>
                   <a
-                    href={i.href}
-                    aria-current={path.startsWith(i.href) ? 'page' : undefined}
+                    href={u(i.href)}
+                    aria-current={path.startsWith(u(i.href)) ? 'page' : undefined}
                     class="flex items-center py-2 text-sm font-semibold hover:text-cta md:py-0">{i.label}</a>
                 </li>
               ))}
@@ -120,8 +120,8 @@ const schema = LOCATIONS.map((l) => ({
       </div>
 
       <div class="mx-auto flex max-w-6xl flex-wrap gap-x-6 gap-y-1 border-t border-text/10 px-4 py-6 text-sm">
-        <a href="/polityka-konfidenciynosti/" class="flex items-center underline">Політика конфіденційності</a>
-        <a href="/oferta/" class="flex items-center underline">Правила візиту та умови надання послуг</a>
+        <a href={u('/polityka-konfidenciynosti/')} class="flex items-center underline">Політика конфіденційності</a>
+        <a href={u('/oferta/')} class="flex items-center underline">Правила візиту та умови надання послуг</a>
         <span class="flex items-center">© 2026 Студія краси Mon Real Beauté</span>
       </div>
     </footer>

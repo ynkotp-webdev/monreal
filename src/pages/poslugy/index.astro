@@ -1,4 +1,5 @@
 ---
+import { u } from '../../consts';
 import Base from '../../layouts/Base.astro';
 import ServiceCard from '../../components/ServiceCard.astro';
 import CtaBand from '../../components/CtaBand.astro';
@@ -11,7 +12,7 @@ import { SERVICES } from '../../data/services';
 
   <section class="mx-auto max-w-6xl px-4 pt-8">
     <nav aria-label="Хлібні крихти" class="text-sm">
-      <a href="/" class="underline">Головна</a> → <span>Послуги</span>
+      <a href={u('/')} class="underline">Головна</a> → <span>Послуги</span>
     </nav>
     <h1 class="mt-4 text-[length:var(--text-h1)]">Послуги студії краси у Львові</h1>
     <p class="mt-4 max-w-[var(--measure)]">
@@ -23,7 +24,7 @@ import { SERVICES } from '../../data/services';
       {SERVICES.map((s) => <ServiceCard s={s} />)}
     </div>
 
-    <p class="mt-6"><a href="/price/" class="inline-flex items-center font-semibold underline">Повний прайс на одній сторінці</a></p>
+    <p class="mt-6"><a href={u('/price/')} class="inline-flex items-center font-semibold underline">Повний прайс на одній сторінці</a></p>
   </section>
 
   <CtaBand place="poslugy" />

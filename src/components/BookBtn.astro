@@ -1,4 +1,5 @@
 ---
+import { u } from '../consts';
 // Кнопка записи. Без JS ведёт на /zapys/, с JS открывает модальный виджет (DES-017: один интерфейс записи).
 interface Props { place: string; label?: string; variant?: 'primary' | 'secondary'; class?: string }
 const { place, label = 'Записатися онлайн', variant = 'primary', class: cls = '' } = Astro.props;
@@ -8,4 +9,4 @@ const styles = variant === 'primary'
   : 'border border-text/20 text-text hover:bg-surface';
 ---
 
-<a href="/zapys/" data-book={place} class={`${base} ${styles} ${cls}`}>{label}</a>
+<a href={u('/zapys/')} data-book={place} class={`${base} ${styles} ${cls}`}>{label}</a>

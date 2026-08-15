@@ -2,6 +2,10 @@
 // Расхождение источников по второму адресу — см. PRODUCT.md, Open decisions.
 
 export const SITE = 'https://monreal.lviv.ua';
+
+// Префикс для внутренних ссылок и ассетов из public/.
+// На GitHub Pages base = '/monreal/', на своём домене base = '/' и u() становится тождеством.
+export const u = (p: string) => import.meta.env.BASE_URL + p.replace(/^\//, '');
 export const NAME = 'Студія краси Mon Real Beauté';
 export const CITY = 'Львів';
 

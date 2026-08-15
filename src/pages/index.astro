@@ -4,7 +4,7 @@ import BookBtn from '../components/BookBtn.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { SERVICES } from '../data/services';
-import { LOCATIONS, HOURS, SOCIAL } from '../consts';
+import { LOCATIONS, HOURS, SOCIAL, u } from '../consts';
 
 const works = [1, 2, 3, 4, 5, 6, 7, 8];
 const faq = [
@@ -51,7 +51,7 @@ const faq = [
         </dl>
         <div class="mt-8 flex flex-wrap gap-3">
           <BookBtn place="hero" />
-          <a href="/price/" class="inline-flex items-center rounded-md border border-text/20 px-6 py-3 text-sm font-semibold hover:bg-surface">
+          <a href={u('/price/')} class="inline-flex items-center rounded-md border border-text/20 px-6 py-3 text-sm font-semibold hover:bg-surface">
             Дивитися ціни
           </a>
         </div>
@@ -59,8 +59,8 @@ const faq = [
       </div>
 
       <img
-        src="/img/hero-800.webp"
-        srcset="/img/hero-800.webp 800w, /img/hero-1600.webp 1600w"
+        src={u('/img/hero-800.webp')}
+        srcset={`${u('/img/hero-800.webp')} 800w, ${u('/img/hero-1600.webp')} 1600w`}
         sizes="(min-width: 1024px) 50vw, 100vw"
         width="800" height="253"
         fetchpriority="high" decoding="async"
@@ -74,7 +74,7 @@ const faq = [
     <ul class="flex flex-wrap gap-2">
       {SERVICES.map((s) => (
         <li>
-          <a href={`/poslugy/${s.slug}/`} class="inline-flex items-center rounded-full bg-surface px-4 py-2 text-sm font-semibold hover:bg-accent">
+          <a href={u(`/poslugy/${s.slug}/`)} class="inline-flex items-center rounded-full bg-surface px-4 py-2 text-sm font-semibold hover:bg-accent">
             {s.nav}
           </a>
         </li>
@@ -89,7 +89,7 @@ const faq = [
     <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {SERVICES.map((s) => <ServiceCard s={s} />)}
     </div>
-    <p class="mt-6"><a href="/price/" class="inline-flex items-center font-semibold underline">Повний прайс на одній сторінці</a></p>
+    <p class="mt-6"><a href={u('/price/')} class="inline-flex items-center font-semibold underline">Повний прайс на одній сторінці</a></p>
   </section>
 
   {/* 4. Переваги: только проверяемые факты */}
@@ -127,7 +127,7 @@ const faq = [
           <li>обладнання стоїть у залі, тож можна попросити майстра показати, як воно працює.</li>
         </ul>
       </div>
-      <img src="/img/interior-1200.webp" width="1200" height="379" loading="lazy" decoding="async"
+      <img src={u('/img/interior-1200.webp')} width="1200" height="379" loading="lazy" decoding="async"
         alt="Робоча зона студії Mon Real Beauté із дзеркалами й полицями для інструменту"
         class="w-full rounded-md object-cover" />
     </div>
@@ -142,7 +142,7 @@ const faq = [
     <ul class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
       {works.map((n) => (
         <li>
-          <img src={`/img/work-${n}.webp`} width="700" height="900" loading="lazy" decoding="async"
+          <img src={u(`/img/work-${n}.webp`)} width="700" height="900" loading="lazy" decoding="async"
             alt={`Робота майстрів студії Mon Real Beauté, приклад ${n}`}
             class="aspect-[3/4] w-full rounded-md object-cover" />
         </li>
@@ -154,7 +154,7 @@ const faq = [
   <section class="mx-auto mt-20 max-w-6xl px-4">
     <h2 class="text-[length:var(--text-h2)]">Команда студії</h2>
     <div class="mt-8 grid gap-8 lg:grid-cols-2 lg:items-center">
-      <img src="/img/team-1200.webp" width="1200" height="800" loading="lazy" decoding="async"
+      <img src={u('/img/team-1200.webp')} width="1200" height="800" loading="lazy" decoding="async"
         alt="Майстри студії Mon Real Beauté у залі на Чорновола"
         class="w-full rounded-md object-cover" />
       <div class="prose-uk text-sm">
@@ -202,7 +202,7 @@ const faq = [
         </div>
       ))}
     </div>
-    <p class="mt-4 text-sm"><a href="/kontakty/" class="underline">Карта, вхід і як дістатися</a></p>
+    <p class="mt-4 text-sm"><a href={u('/kontakty/')} class="underline">Карта, вхід і як дістатися</a></p>
   </section>
 
   {/* 10. FAQ */}

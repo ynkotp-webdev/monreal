@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { EMAIL, LOCATIONS, NAME } from '../consts';
+import { EMAIL, LOCATIONS, NAME, u } from '../consts';
 // ЧЕРНОВИК. Текст составлен по ЗУ «Про захист персональних даних» 2297-IV,
 // но требует вычитки клиентом: реквизиты ФОП и срок хранения данных нам неизвестны.
 ---
@@ -11,7 +11,7 @@ import { EMAIL, LOCATIONS, NAME } from '../consts';
 
   <section class="mx-auto max-w-6xl px-4 pt-8">
     <nav aria-label="Хлібні крихти" class="text-sm">
-      <a href="/" class="underline">Головна</a> → <span>Політика конфіденційності</span>
+      <a href={u('/')} class="underline">Головна</a> → <span>Політика конфіденційності</span>
     </nav>
     <h1 class="mt-4 text-[length:var(--text-h1)]">Політика конфіденційності</h1>
 
