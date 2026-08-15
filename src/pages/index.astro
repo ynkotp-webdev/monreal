@@ -1,0 +1,222 @@
+---
+import Base from '../layouts/Base.astro';
+import BookBtn from '../components/BookBtn.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { SERVICES } from '../data/services';
+import { LOCATIONS, HOURS, SOCIAL } from '../consts';
+
+const works = [1, 2, 3, 4, 5, 6, 7, 8];
+const faq = [
+  {
+    q: 'Скільки коштує візит?',
+    a: 'Усі ціни відкриті на сторінці «Ціни»: жіноча стрижка від 400 грн, манікюр від 180 грн, макіяж від 450 грн. Там, де стоїть «від», поруч написано, від чого залежить остаточна сума.',
+  },
+  {
+    q: 'Чи можна зробити волосся й нігті за один візит?',
+    a: 'Так, це основна причина приходити в салон повного циклу. Оберіть обидві послуги у вікні запису або скажіть про це адміністратору, і вам підберуть час, коли вільні обидва майстри.',
+  },
+  {
+    q: 'Як обробляються інструменти?',
+    a: 'Манікюрний інструмент проходить автоклав і стерилізатор, одноразові матеріали використовуються один раз. Обладнання можна побачити на місці: попросіть майстра показати.',
+  },
+  {
+    q: 'Чи потрібна передоплата?',
+    a: 'Ні. Оплата на місці після візиту. Якщо плани змінилися, попередьте за телефоном тієї адреси, куди записані.',
+  },
+  {
+    q: 'Що робити, якщо не впевнені, яка процедура потрібна?',
+    a: 'Запишіться на консультацію: майстер подивиться волосся або шкіру й скаже, що має сенс робити зараз, а що ні. Перед перукарськими послугами така консультація безкоштовна.',
+  },
+];
+---
+
+<Base
+  title="Студія краси у Львові | Mon Real Beauté: волосся, нігті, візаж"
+  description="Салон повного циклу у Львові: перукарські послуги від 400 грн, манікюр від 180 грн, візаж від 450 грн. Дві адреси: Чорновола, 67-Б і Шевченка, 21. Онлайн-запис.">
+
+  {/* 1. Перший екран: послуга + місто + дія */}
+  <section class="mx-auto max-w-6xl px-4 pt-8">
+    <div class="grid items-center gap-8 lg:grid-cols-2">
+      <div>
+        <h1 class="text-[length:var(--text-h1)]">Студія краси у Львові: волосся, нігті та візаж за один візит</h1>
+        <p class="mt-4 max-w-[var(--measure)]">
+          Дві адреси, на Чорновола і на Шевченка. Перукарі, майстри манікюру, візажисти й косметолог
+          працюють в одному місці, тому образ можна зібрати повністю за один прихід.
+        </p>
+        <dl class="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-sm">
+          <div><dt class="inline font-semibold">Стрижка:</dt> <dd class="inline">від 400 грн · ≈ 1 год</dd></div>
+          <div><dt class="inline font-semibold">Манікюр:</dt> <dd class="inline">від 180 грн · ≈ 45 хв</dd></div>
+          <div><dt class="inline font-semibold">Макіяж:</dt> <dd class="inline">від 450 грн · ≈ 45 хв</dd></div>
+        </dl>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <BookBtn place="hero" />
+          <a href="/price/" class="inline-flex items-center rounded-md border border-text/20 px-6 py-3 text-sm font-semibold hover:bg-surface">
+            Дивитися ціни
+          </a>
+        </div>
+        <p class="mt-4 text-sm text-text/70">Пн–Сб 10:00–20:00 · Нд 10:00–16:00. Запис онлайн працює цілодобово.</p>
+      </div>
+
+      <img
+        src="/img/hero-800.webp"
+        srcset="/img/hero-800.webp 800w, /img/hero-1600.webp 1600w"
+        sizes="(min-width: 1024px) 50vw, 100vw"
+        width="800" height="253"
+        fetchpriority="high" decoding="async"
+        alt="Зал студії краси Mon Real Beauté: робочі місця перукарів і полиці з засобами для волосся"
+        class="w-full rounded-md object-cover" />
+    </div>
+  </section>
+
+  {/* 2. Швидкий вибір напряму */}
+  <nav aria-label="Напрями послуг" class="mx-auto mt-12 max-w-6xl px-4">
+    <ul class="flex flex-wrap gap-2">
+      {SERVICES.map((s) => (
+        <li>
+          <a href={`/poslugy/${s.slug}/`} class="inline-flex items-center rounded-full bg-surface px-4 py-2 text-sm font-semibold hover:bg-accent">
+            {s.nav}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  {/* 3. Послуги з ціною і тривалістю */}
+  <section class="mx-auto mt-12 max-w-6xl px-4">
+    <h2 class="text-[length:var(--text-h2)]">Послуги та ціни</h2>
+    <p class="mt-2 max-w-[var(--measure)]">Ціни діючі. Там, де стоїть «від», поруч сказано, що змінює суму.</p>
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {SERVICES.map((s) => <ServiceCard s={s} />)}
+    </div>
+    <p class="mt-6"><a href="/price/" class="inline-flex items-center font-semibold underline">Повний прайс на одній сторінці</a></p>
+  </section>
+
+  {/* 4. Переваги: только проверяемые факты */}
+  <section class="mx-auto mt-20 max-w-6xl px-4">
+    <h2 class="text-[length:var(--text-h2)]">Чому до нас зручно ходити</h2>
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="rounded-md bg-surface p-6">
+        <h3 class="text-[length:var(--text-h3)]">Повний цикл</h3>
+        <p class="mt-2 text-sm">Волосся, нігті, макіяж і косметологія в одному приміщенні, без переїздів між салонами.</p>
+      </div>
+      <div class="rounded-md bg-surface p-6">
+        <h3 class="text-[length:var(--text-h3)]">Дві адреси у Львові</h3>
+        <p class="mt-2 text-sm">Чорновола, 67-Б біля ТЦ «Інтерсіті» та Шевченка, 21 у ЖК «Велика Британія».</p>
+      </div>
+      <div class="rounded-md bg-surface p-6">
+        <h3 class="text-[length:var(--text-h3)]">Ціна відома до візиту</h3>
+        <p class="mt-2 text-sm">Прайс відкритий, а майстер називає остаточну суму до початку роботи, а не на касі.</p>
+      </div>
+      <div class="rounded-md bg-surface p-6">
+        <h3 class="text-[length:var(--text-h3)]">Названі лінії засобів</h3>
+        <p class="mt-2 text-sm">Wella, Green Light, NAPURA, NASHI, LEBEL, Davines: видно, чим саме працюють із вашим волоссям.</p>
+      </div>
+    </div>
+  </section>
+
+  {/* 5. Безопасность: процесс, а не обещание */}
+  <section class="mx-auto mt-20 max-w-6xl px-4">
+    <div class="grid gap-8 lg:grid-cols-2 lg:items-center">
+      <div>
+        <h2 class="text-[length:var(--text-h2)]">Як ми обробляємо інструмент</h2>
+        <ul class="mt-4 max-w-[var(--measure)] list-disc space-y-2 pl-5 text-sm">
+          <li>манікюрний і педикюрний інструмент проходить автоклав, після нього стерилізатор;</li>
+          <li>пилки, бафи, апельсинові палички та серветки одноразові й розкриваються при вас;</li>
+          <li>робоче місце обробляється між гостями;</li>
+          <li>обладнання стоїть у залі, тож можна попросити майстра показати, як воно працює.</li>
+        </ul>
+      </div>
+      <img src="/img/interior-1200.webp" width="1200" height="379" loading="lazy" decoding="async"
+        alt="Робоча зона студії Mon Real Beauté із дзеркалами й полицями для інструменту"
+        class="w-full rounded-md object-cover" />
+    </div>
+  </section>
+
+  <CtaBand place="mid" title="Записатися на цей тиждень" />
+
+  {/* 6. Роботи */}
+  <section class="mx-auto mt-20 max-w-6xl px-4">
+    <h2 class="text-[length:var(--text-h2)]">Роботи майстрів</h2>
+    <p class="mt-2 max-w-[var(--measure)]">Фото зроблені в студії, без обробки шкіри та кольору.</p>
+    <ul class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      {works.map((n) => (
+        <li>
+          <img src={`/img/work-${n}.webp`} width="700" height="900" loading="lazy" decoding="async"
+            alt={`Робота майстрів студії Mon Real Beauté, приклад ${n}`}
+            class="aspect-[3/4] w-full rounded-md object-cover" />
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  {/* 7. Команда: только подтверждённое; карточки мастеров ждут данных клиента */}
+  <section class="mx-auto mt-20 max-w-6xl px-4">
+    <h2 class="text-[length:var(--text-h2)]">Команда студії</h2>
+    <div class="mt-8 grid gap-8 lg:grid-cols-2 lg:items-center">
+      <img src="/img/team-1200.webp" width="1200" height="800" loading="lazy" decoding="async"
+        alt="Майстри студії Mon Real Beauté у залі на Чорновола"
+        class="w-full rounded-md object-cover" />
+      <div class="prose-uk text-sm">
+        <p>
+          Майстри працюють у студії постійно, а не змінюються від візиту до візиту: до свого перукаря
+          чи майстра манікюру можна записатися повторно й отримати той самий результат.
+        </p>
+        <p>
+          Навчання й підвищення кваліфікації регулярні, зокрема в перукарських школах за кордоном.
+          Якщо потрібен конкретний майстер, скажіть про це при записі, і адміністратор підбере його вільний час.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {/* 8. Отзывы: без выдуманных цитат, только источники */}
+  <section class="mx-auto mt-20 max-w-6xl px-4">
+    <h2 class="text-[length:var(--text-h2)]">Відгуки</h2>
+    <p class="mt-2 max-w-[var(--measure)]">
+      Ми не переписуємо відгуки на сайт: їх видно там, де їх залишили, з іменем і датою.
+    </p>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a href={SOCIAL.google} rel="noopener" class="inline-flex items-center rounded-md border border-text/20 px-6 py-3 text-sm font-semibold">
+        Відгуки в Google Maps
+      </a>
+      <a href={SOCIAL.instagram} rel="noopener" class="inline-flex items-center rounded-md border border-text/20 px-6 py-3 text-sm font-semibold">
+        Instagram студії
+      </a>
+    </div>
+  </section>
+
+  {/* 9. Локація */}
+  <section class="mx-auto mt-20 max-w-6xl px-4">
+    <h2 class="text-[length:var(--text-h2)]">Де ми у Львові</h2>
+    <div class="mt-8 grid gap-4 sm:grid-cols-2">
+      {LOCATIONS.map((l) => (
+        <div class="rounded-md bg-surface p-6">
+          <h3 class="text-[length:var(--text-h3)]">{l.street}</h3>
+          <p class="mt-1 text-sm">{l.landmark}</p>
+          <p class="mt-3 text-sm">{HOURS.map((h) => `${h.days}, ${h.time}`).join(' · ')}</p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <a href={`tel:${l.phone}`} class="inline-flex items-center rounded-md border border-text/20 px-4 py-3 text-sm font-semibold">{l.phoneLabel}</a>
+            <a href={l.maps} rel="noopener" class="inline-flex items-center rounded-md border border-text/20 px-4 py-3 text-sm font-semibold">Прокласти маршрут</a>
+          </div>
+        </div>
+      ))}
+    </div>
+    <p class="mt-4 text-sm"><a href="/kontakty/" class="underline">Карта, вхід і як дістатися</a></p>
+  </section>
+
+  {/* 10. FAQ */}
+  <section class="mx-auto mt-20 max-w-6xl px-4">
+    <h2 class="text-[length:var(--text-h2)]">Часті питання</h2>
+    <div class="mt-6 max-w-[var(--measure)]">
+      {faq.map((f) => (
+        <details class="border-b border-text/10 py-2">
+          <summary class="flex cursor-pointer list-none items-center font-semibold">{f.q}</summary>
+          <p class="pb-3 text-sm">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <CtaBand place="footer-band" title="Обрати час візиту" />
+</Base>

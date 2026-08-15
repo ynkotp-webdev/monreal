@@ -1,0 +1,168 @@
+---
+import '../styles/global.css';
+import { NAME, CITY, NAV, LOCATIONS, HOURS, HOURS_SCHEMA, SOCIAL, EMAIL, BOOKING_URL, GA_ID, SITE } from '../consts';
+import BookBtn from '../components/BookBtn.astro';
+
+interface Props { title: string; description: string; heroBelow?: boolean }
+const { title, description } = Astro.props;
+const path = Astro.url.pathname;
+
+// LocalBusiness на каждый адрес: у салона две точки (SEO-013)
+const schema = LOCATIONS.map((l) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BeautySalon',
+  name: NAME,
+  url: SITE,
+  image: SITE + '/img/hero-1600.webp',
+  telephone: l.phone,
+  email: EMAIL,
+  priceRange: '₴₴',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: l.street,
+    addressLocality: CITY,
+    postalCode: '79000',
+    addressCountry: 'UA',
+  },
+  openingHours: HOURS_SCHEMA,
+  sameAs: [SOCIAL.instagram, SOCIAL.facebook],
+}));
+---
+
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(path, SITE).href} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="uk_UA" />
+    <meta property="og:image" content={SITE + '/img/hero-1600.webp'} />
+    <link rel="preload" href="/fonts/open-sans-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/montserrat-700.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    {/* TODO(клиент): заменить GA_ID в src/consts.ts на реальный — иначе события никуда не идут */}
+    <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}></script>
+    <script is:inline define:vars={{ GA_ID }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', GA_ID);
+    </script>
+  </head>
+
+  <body class="bg-bg text-text">
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-bg focus:p-4">Перейти до вмісту</a>
+
+    <header class="border-b border-text/10">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
+        <a href="/" class="flex items-center font-head text-[length:var(--text-h3)] font-bold tracking-wide">Mon&nbsp;Real&nbsp;Beauté</a>
+
+        {/* Одно меню на оба брейкпоинта: дубль DOM читается скринридером дважды и ломает счёт пунктов */}
+        <nav aria-label="Головне меню" class="order-3 w-full md:order-none md:w-auto">
+          <details class="nav-details">
+            <summary class="flex cursor-pointer list-none items-center py-2 text-sm font-semibold">Меню</summary>
+            <ul class="pb-2 md:flex md:gap-6 md:pb-0">
+              {NAV.map((i) => (
+                <li>
+                  <a
+                    href={i.href}
+                    aria-current={path.startsWith(i.href) ? 'page' : undefined}
+                    class="flex items-center py-2 text-sm font-semibold hover:text-cta md:py-0">{i.label}</a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        </nav>
+
+        <a href={`tel:${LOCATIONS[0].phone}`} class="ml-auto flex items-center text-sm font-semibold whitespace-nowrap">
+          {LOCATIONS[0].phoneLabel}
+        </a>
+        {/* На мобильном целевое действие держит нижняя sticky-панель, дубль в шапке не нужен */}
+        <BookBtn place="header" label="Записатися" class="max-sm:hidden" />
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="mt-20 border-t border-text/10 bg-surface">
+      <div class="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <p class="font-head text-[length:var(--text-h3)] font-bold">Mon Real Beauté</p>
+          <p class="mt-2 text-sm">Студія краси у Львові: волосся, нігті, візаж, косметологія.</p>
+          <div class="mt-4 flex gap-3">
+            <a href={SOCIAL.instagram} class="flex items-center text-sm font-semibold underline" rel="noopener">Instagram</a>
+            <a href={SOCIAL.facebook} class="flex items-center text-sm font-semibold underline" rel="noopener">Facebook</a>
+          </div>
+        </div>
+
+        {LOCATIONS.map((l) => (
+          <div>
+            <p class="font-semibold">{l.street}</p>
+            <p class="text-sm">{l.landmark}</p>
+            <p class="mt-2"><a href={`tel:${l.phone}`} class="inline-flex items-center text-sm font-semibold">{l.phoneLabel}</a></p>
+            <p><a href={l.maps} class="inline-flex items-center text-sm underline" rel="noopener">Прокласти маршрут</a></p>
+          </div>
+        ))}
+
+        <div>
+          <p class="font-semibold">Графік роботи</p>
+          {HOURS.map((h) => <p class="text-sm">{h.days}, {h.time}</p>)}
+          <p class="mt-2 text-sm"><a href={`mailto:${EMAIL}`} class="inline-flex items-center underline">{EMAIL}</a></p>
+        </div>
+      </div>
+
+      <div class="mx-auto flex max-w-6xl flex-wrap gap-x-6 gap-y-1 border-t border-text/10 px-4 py-6 text-sm">
+        <a href="/polityka-konfidenciynosti/" class="flex items-center underline">Політика конфіденційності</a>
+        <a href="/oferta/" class="flex items-center underline">Правила візиту та умови надання послуг</a>
+        <span class="flex items-center">© 2026 Студія краси Mon Real Beauté</span>
+      </div>
+    </footer>
+
+    {/* Sticky-панель записи: появляется после первого экрана, прячется при открытом виджете */}
+    <div class="sticky-cta fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-text/10 bg-bg/95 p-3 backdrop-blur md:hidden">
+      <a href={`tel:${LOCATIONS[0].phone}`} class="flex flex-1 items-center justify-center rounded-md border border-text/20 px-4 py-3 text-sm font-semibold">
+        Зателефонувати
+      </a>
+      <BookBtn place="sticky" label="Записатися онлайн" class="flex-1" />
+    </div>
+    <div class="h-20 md:hidden"></div>
+
+    {/* m-auto обязателен: preflight Tailwind обнуляет margin, и штатное центрирование dialog ломается */}
+    <dialog id="booking" class="m-auto w-[min(96vw,26rem)] rounded-md p-0 backdrop:bg-text/60">
+      <div class="flex items-center justify-between gap-4 border-b border-text/10 px-4 py-3">
+        <h2 class="font-head text-base font-bold">Онлайн-запис</h2>
+        <button type="button" data-close class="flex items-center px-2 text-sm font-semibold">Закрити</button>
+      </div>
+      <iframe
+        title="Онлайн-запис до Mon Real Beauté"
+        data-src={BOOKING_URL}
+        class="h-[70vh] w-full border-0"
+        loading="lazy"></iframe>
+    </dialog>
+
+    <script is:inline>
+      (() => {
+        const dlg = document.getElementById('booking');
+        const frame = dlg.querySelector('iframe');
+        document.addEventListener('click', (e) => {
+          const open = e.target.closest('[data-book]');
+          if (open && typeof dlg.showModal === 'function') {
+            e.preventDefault();
+            if (!frame.src) frame.src = frame.dataset.src;
+            dlg.showModal();
+            if (window.gtag) gtag('event', 'booking_open', { place: open.dataset.book });
+          }
+          if (e.target.closest('[data-close]')) dlg.close();
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,91 @@
+@import "tailwindcss";
+/* DESIGN.md/PRODUCT.md содержат слова вроде `rounded:` — сканер Tailwind делал из них мёртвые утилиты */
+@source not "../../*.md";
+
+/* Шрифты: подмножество кириллица + базовая латиница, 45 КБ комплект (BRG-003) */
+@font-face {
+  font-family: 'Montserrat';
+  src: url('/fonts/montserrat-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Open Sans';
+  src: url('/fonts/open-sans-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Open Sans';
+  src: url('/fonts/open-sans-600.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+
+/* Токены из DESIGN.md. Сегмент A-mass: база design-tokens.md + мас-маркет блок */
+@theme {
+  --color-bg: #ffffff;
+  --color-surface: #f8f9fa;
+  --color-text: #212529;
+  --color-accent: #ffd8cc;
+  --color-cta: #c63f26;
+  --color-cta-text: #ffffff;
+
+  --font-head: 'Montserrat', system-ui, sans-serif;
+  --font-body: 'Open Sans', system-ui, sans-serif;
+
+  --text-body: clamp(1rem, 0.98rem + 0.1vw, 1.0625rem);
+  --text-h3: clamp(1.25rem, 1.19rem + 0.26vw, 1.42rem);
+  --text-h2: clamp(1.563rem, 1.44rem + 0.5vw, 1.888rem);
+  --text-h1: clamp(1.953rem, 1.74rem + 0.86vw, 2.52rem);
+
+  --radius-md: 0.5rem;
+}
+
+:root {
+  --measure: 68ch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.5;
+}
+
+h1, h2, h3 { font-family: var(--font-head); font-weight: 700; line-height: 1.15; }
+
+/* Тач-цель 44px: ссылки в прайсе и иконки тоже (MOB-002) */
+a, button, summary { min-height: 2.75rem; }
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--color-cta);
+  outline-offset: 2px;
+}
+
+.prose-uk { max-width: var(--measure); }
+.prose-uk p + p { margin-top: 1rem; }
+
+/* Меню: на десктопе <details> раскрыт всегда, бургер прячется.
+   ::details-content нужен из-за content-visibility в UA-стилях новых Chrome. */
+@media (min-width: 48rem) {
+  .nav-details > summary { display: none; }
+  .nav-details > ul { display: flex; }
+  .nav-details::details-content { content-visibility: visible; block-size: auto; }
+}
+
+/* Модальный виджет записи */
+dialog::backdrop { background: rgb(33 37 41 / 0.6); }
+
+/* Sticky-панель уступает открытому виджету (PLB-080) */
+body:has(dialog[open]) .sticky-cta { display: none; }

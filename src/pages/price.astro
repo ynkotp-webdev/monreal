@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import BookBtn from '../components/BookBtn.astro';
+import PriceTable from '../components/PriceTable.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { SERVICES } from '../data/services';
+
+const withPrice = SERVICES.filter((s) => s.groups.length);
+const anchor = (slug: string) => 'p-' + slug;
+---
+
+<Base
+  title="Ціни студії краси у Львові — прайс Mon Real Beauté"
+  description="Прайс студії краси Mon Real Beauté у Львові: стрижки від 400 грн, фарбування від 780 грн, манікюр від 180 грн, макіяж від 450 грн. Ціна й тривалість кожної послуги.">
+
+  <section class="mx-auto max-w-6xl px-4 pt-8">
+    <nav aria-label="Хлібні крихти" class="text-sm">
+      <a href="/" class="underline">Головна</a> → <span>Ціни</span>
+    </nav>
+    <h1 class="mt-4 text-[length:var(--text-h1)]">Ціни студії краси у Львові</h1>
+    <p class="mt-4 max-w-[var(--measure)]">
+      Прайс однаковий на обох адресах. Тривалість орієнтовна — точний час майстер називає при записі.
+      Там, де стоїть «від», під заголовком розділу написано, що саме змінює суму.
+    </p>
+
+    <div class="mt-6 rounded-md bg-surface p-6">
+      <p class="font-semibold">Що входить у вартість і що оплачується окремо</p>
+      <ul class="mt-3 max-w-[var(--measure)] list-disc space-y-1 pl-5 text-sm">
+        <li>консультація майстра перед перукарськими послугами — безкоштовно;</li>
+        <li>миття й укладка після стрижки чи фарбування входять у ціну;</li>
+        <li>зняття старого гель-лаку — окремий рядок прайсу, 60 грн;</li>
+        <li>ремонт і нарощення окремого нігтя рахуються поштучно;</li>
+        <li>передоплата не потрібна, розрахунок на місці після візиту.</li>
+      </ul>
+      <div class="mt-4"><BookBtn place="price-top" /></div>
+    </div>
+
+    <nav aria-label="Розділи прайсу" class="mt-8 flex flex-wrap gap-2">
+      {withPrice.map((s) => (
+        <a href={`#${anchor(s.slug)}`} class="inline-flex items-center rounded-full bg-accent px-4 py-2 text-sm font-semibold">{s.nav}</a>
+      ))}
+    </nav>
+
+    {withPrice.map((s) => (
+      <section id={anchor(s.slug)} class="mt-12 scroll-mt-24">
+        <h2 class="text-[length:var(--text-h2)]">{s.nav}</h2>
+        <p class="mt-2 max-w-[var(--measure)] text-sm">{s.result}</p>
+        <div class="mt-6"><PriceTable groups={s.groups} idPrefix={`${s.slug}-`} /></div>
+        <div class="flex flex-wrap gap-3">
+          <BookBtn place={`price-${s.slug}`} label="Обрати час" />
+          <a href={`/poslugy/${s.slug}/`} class="inline-flex items-center rounded-md border border-text/20 px-6 py-3 text-sm font-semibold">Про послугу</a>
+        </div>
+      </section>
+    ))}
+
+    <section class="mt-12">
+      <h2 class="text-[length:var(--text-h2)]">Косметологія</h2>
+      <p class="mt-2 max-w-[var(--measure)]">
+        Фіксованого прайсу немає: догляд підбирається після консультації, тому вартість залежить від стану
+        шкіри й обраних процедур. Косметолог називає суму на консультації, до початку роботи.
+      </p>
+      <div class="mt-4 flex flex-wrap gap-3">
+        <BookBtn place="price-kosmetologiya" label="Записатися на консультацію" />
+        <a href="/poslugy/kosmetologiya/" class="inline-flex items-center rounded-md border border-text/20 px-6 py-3 text-sm font-semibold">Про напрям</a>
+      </div>
+    </section>
+  </section>
+
+  <CtaBand place="price-band" />
+</Base>

@@ -1,0 +1,90 @@
+---
+import Base from '../../layouts/Base.astro';
+import BookBtn from '../../components/BookBtn.astro';
+import PriceTable from '../../components/PriceTable.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { SERVICES } from '../../data/services';
+import { SOCIAL } from '../../consts';
+
+export function getStaticPaths() {
+  return SERVICES.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props;
+const other = SERVICES.filter((x) => x.slug !== s.slug);
+---
+
+<Base title={`${s.title} — ціни та запис | Mon Real Beauté`} description={`${s.result} ${s.from}, ${s.time}. Студія краси Mon Real Beauté, Львів: Чорновола, 67-Б і Шевченка, 21.`}>
+
+  <article class="mx-auto max-w-6xl px-4 pt-8">
+    <nav aria-label="Хлібні крихти" class="text-sm">
+      <a href="/" class="underline">Головна</a> → <a href="/poslugy/" class="underline">Послуги</a> → <span>{s.nav}</span>
+    </nav>
+
+    {/* 1. Результат */}
+    <h1 class="mt-4 text-[length:var(--text-h1)]">{s.title}</h1>
+    <p class="mt-4 max-w-[var(--measure)] text-[length:var(--text-h3)]">{s.result}</p>
+    <p class="mt-4 font-semibold">{s.from} · {s.time}</p>
+    <p class="text-sm text-text/70">{s.fromNote}</p>
+
+    <div class="mt-6 grid gap-8 lg:grid-cols-[1fr_20rem] lg:items-start">
+      <div>
+        {/* 2. Кому підходить */}
+        <h2 class="mt-8 text-[length:var(--text-h2)]">Кому підходить</h2>
+        <p class="mt-3 max-w-[var(--measure)]">{s.forWhom}</p>
+
+        {/* 3. Що входить */}
+        <h2 class="mt-8 text-[length:var(--text-h2)]">Що входить у візит</h2>
+        <ul class="mt-3 max-w-[var(--measure)] list-disc space-y-2 pl-5">
+          {s.includes.map((i) => <li>{i}</li>)}
+        </ul>
+
+        {/* 4. Ціна і тривалість */}
+        <h2 class="mt-8 text-[length:var(--text-h2)]">Ціни та тривалість</h2>
+        {s.groups.length ? (
+          <div class="mt-4"><PriceTable groups={s.groups} /></div>
+        ) : (
+          <p class="mt-3 max-w-[var(--measure)]">
+            Косметологічний догляд підбирається після консультації, тому фіксованого прайсу немає:
+            вартість залежить від стану шкіри й обраних процедур. Косметолог назве суму на консультації,
+            до початку роботи.
+          </p>
+        )}
+        <p class="mt-2 text-sm text-text/70">Тривалість орієнтовна: точний час майстер називає при записі.</p>
+
+        <div class="mt-6"><BookBtn place={`service-${s.slug}`} label="Обрати час" /></div>
+
+        {/* 5. Спеціаліст */}
+        <h2 class="mt-12 text-[length:var(--text-h2)]">Хто виконує</h2>
+        <p class="mt-3 max-w-[var(--measure)]">
+          Послугу виконують майстри студії на обох адресах. Якщо ви вже були в нас і хочете до того самого
+          майстра — скажіть про це при записі або зателефонуйте на потрібну адресу, адміністратор підбере його час.
+        </p>
+
+        {/* 6. Докази */}
+        <h2 class="mt-12 text-[length:var(--text-h2)]">Роботи та відгуки</h2>
+        <img src={s.image} width="700" height="900" loading="lazy" decoding="async"
+          alt={`Приклад роботи: ${s.nav.toLowerCase()} у студії Mon Real Beauté`}
+          class="mt-4 w-full max-w-sm rounded-md object-cover" />
+        <div class="mt-4 flex flex-wrap gap-3">
+          <a href={SOCIAL.instagram} rel="noopener" class="inline-flex items-center rounded-md border border-text/20 px-6 py-3 text-sm font-semibold">Більше робіт в Instagram</a>
+          <a href={SOCIAL.google} rel="noopener" class="inline-flex items-center rounded-md border border-text/20 px-6 py-3 text-sm font-semibold">Відгуки в Google Maps</a>
+        </div>
+      </div>
+
+      <aside class="rounded-md bg-surface p-6 lg:sticky lg:top-6">
+        <p class="font-head text-[length:var(--text-h3)] font-bold">Записатися на {s.nav.toLowerCase()}</p>
+        <p class="mt-2 text-sm">{s.from} · {s.time}</p>
+        <div class="mt-4"><BookBtn place={`aside-${s.slug}`} /></div>
+        <p class="mt-4 text-sm">Інші напрями:</p>
+        <ul class="mt-2 space-y-1">
+          {other.map((o) => (
+            <li><a href={`/poslugy/${o.slug}/`} class="inline-flex items-center text-sm underline">{o.nav}</a></li>
+          ))}
+        </ul>
+      </aside>
+    </div>
+  </article>
+
+  {/* 7. Запис */}
+  <CtaBand place={`band-${s.slug}`} title={`Обрати час: ${s.nav.toLowerCase()}`} />
+</Base>
