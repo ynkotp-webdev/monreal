@@ -46,15 +46,15 @@ const faq = [
         sizes="100vw" width="1800" height="1200"
         fetchpriority="high" decoding="async"
         alt="Майстри студії Mon Real Beauté у залі на проспекті Чорновола"
-        class="absolute inset-0 h-full w-full object-cover object-[50%_28%]" />
+        class="absolute inset-0 h-full w-full object-cover object-[50%_42%]" />
     </picture>
-    {/* Затемнение сильнее на мобильном: там шапка и надзаголовок ложатся на светлую стену */}
-    <div class="absolute inset-0 bg-gradient-to-t from-text from-42% via-text/80 via-72% to-text/5"></div>
+    {/* Затемнение тримаємо тільки біля самого низу — вище сидить власниця салону, її має бути видно */}
+    <div class="absolute inset-0 bg-gradient-to-t from-text from-18% via-text/70 via-45% to-text/0"></div>
 
     <div class="relative mx-auto w-full max-w-7xl px-5 pt-24 pb-14 lg:px-10 lg:pb-20">
-      <p class="eyebrow text-accent">Львів · дві адреси</p>
-      <h1 class="mt-4 max-w-[16ch] text-[length:var(--text-h1)]">Волосся, нігті та візаж за один візит</h1>
-      <p class="mt-5 max-w-[46ch] text-bg">
+      <p class="eyebrow text-accent [text-shadow:0_1px_10px_rgb(0_0_0_/_0.7)]">Львів · дві адреси</p>
+      <h1 class="mt-4 max-w-[16ch] text-[length:var(--text-h1)] [text-shadow:0_2px_16px_rgb(0_0_0_/_0.7)]">Волосся, нігті та візаж за один візит</h1>
+      <p class="mt-5 max-w-[46ch] text-bg [text-shadow:0_1px_10px_rgb(0_0_0_/_0.7)]">
         Студія повного циклу: перукарі, майстри манікюру, візажисти й косметолог працюють
         в одному залі. Образ збирається повністю за один прихід.
       </p>
@@ -67,11 +67,14 @@ const faq = [
       </div>
 
       <dl class="mt-12 flex flex-wrap gap-x-10 gap-y-3 border-t border-bg/25 pt-6 text-sm">
-        <div><dt class="inline text-accent">Стрижка</dt> <dd class="inline font-semibold">від 400 грн · ≈ 1 год</dd></div>
-        <div><dt class="inline text-accent">Манікюр</dt> <dd class="inline font-semibold">від 180 грн · ≈ 45 хв</dd></div>
-        <div><dt class="inline text-accent">Макіяж</dt> <dd class="inline font-semibold">від 450 грн · ≈ 45 хв</dd></div>
-        <div><dt class="inline text-accent">Графік</dt> <dd class="inline font-semibold">Пн–Сб 10:00–20:00 · Нд 10:00–16:00</dd></div>
-        <div><dt class="inline text-accent">Адреси</dt> <dd class="inline font-semibold">Чорновола, 67-Б · Шевченка, 21</dd></div>
+        <div><dt class="inline text-accent">Стрижка</dt> <dd class="inline font-semibold"><a href={u('/poslugy/perukarski-poslugy/#стрижки')} class="underline decoration-accent/60 underline-offset-4 hover:decoration-bg">від 400 грн · ≈ 1 год</a></dd></div>
+        <div><dt class="inline text-accent">Манікюр</dt> <dd class="inline font-semibold"><a href={u('/poslugy/manikyur-ta-pedykyur/#манікюр')} class="underline decoration-accent/60 underline-offset-4 hover:decoration-bg">від 180 грн · ≈ 45 хв</a></dd></div>
+        <div><dt class="inline text-accent">Макіяж</dt> <dd class="inline font-semibold"><a href={u('/poslugy/vizazh/#макіяж')} class="underline decoration-accent/60 underline-offset-4 hover:decoration-bg">від 450 грн · ≈ 45 хв</a></dd></div>
+        <div><dt class="inline text-accent">Графік</dt> <dd class="inline font-semibold"><a href={SOCIAL.google} target="_blank" rel="noopener" class="underline decoration-accent/60 underline-offset-4 hover:decoration-bg">Пн–Сб 10:00–20:00 · Нд 10:00–16:00</a></dd></div>
+        <div><dt class="inline text-accent">Адреси</dt> <dd class="inline font-semibold">
+          <a href={LOCATIONS[0].maps} target="_blank" rel="noopener" class="underline decoration-accent/60 underline-offset-4 hover:decoration-bg">Чорновола, 67-Б</a> ·
+          <a href={LOCATIONS[1].maps} target="_blank" rel="noopener" class="underline decoration-accent/60 underline-offset-4 hover:decoration-bg">Шевченка, 21</a>
+        </dd></div>
       </dl>
     </div>
   </section>
